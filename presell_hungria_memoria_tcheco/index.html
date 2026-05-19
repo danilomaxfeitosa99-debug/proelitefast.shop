@@ -1,304 +1,521 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proč si staří čeští včelaři do smrti pamatují všechno?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Source Sans 3',sans-serif;background:#fff;color:#333;-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit;text-decoration:none}
-
-/* ===== TOPBAR ===== */
-.topbar{background:#1a1a1a;padding:8px 0}
-.topbar-inner{max-width:680px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
-.topbar-logo{font-family:'Merriweather',serif;font-size:16px;color:#fff;font-weight:700}
-.topbar-logo span{color:#e8a84c}
-.topbar-nav{display:flex;gap:16px}
-.topbar-nav a{font-size:11px;color:rgba(255,255,255,.6);transition:color .2s}
-.topbar-nav a:hover{color:#e8a84c}
-
-/* ===== BREADCRUMB ===== */
-.breadcrumb{max-width:680px;margin:0 auto;padding:12px 20px 0;font-size:11px;color:#aaa}
-.breadcrumb a{color:#888}
-.breadcrumb a:hover{color:#e8a84c}
-.breadcrumb span{margin:0 4px;color:#ccc}
-
-/* ===== ARTICLE ===== */
-.article{max-width:680px;margin:0 auto;padding:16px 20px 30px}
-
-/* ===== CAT + META ===== */
-.cat-meta{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.cat-pill{display:inline-block;background:#e8a84c;color:#fff;font-size:9px;font-weight:700;padding:3px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:1px}
-.meta-text{font-size:11px;color:#999}
-
-/* ===== HEADLINE ===== */
-h1{font-family:'Merriweather',serif;font-size:26px;color:#1a1a1a;line-height:1.35;font-weight:900;margin-bottom:10px}
-h1 em{color:#c4872e;font-style:normal}
-
-/* ===== LEAD ===== */
-.lead{font-size:17px;color:#555;line-height:1.7;margin-bottom:16px;font-weight:300;border-left:4px solid #e8a84c;padding-left:16px}
-
-/* ===== HERO ===== */
-.hero-wrap{margin-bottom:4px;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);border:3px dashed #e8a84c}
-.hero-wrap img{width:100%;cursor:pointer;transition:transform .3s}
-.hero-wrap img:hover{transform:scale(1.01)}
-.hero-cap{font-size:10px;color:#bbb;padding:5px 0 16px;font-style:italic}
-
-/* ===== CTA ENORME ===== */
-.cta-mega{margin:20px 0;padding:26px 24px;background:linear-gradient(135deg,#e8a84c,#c4872e);border-radius:12px;text-align:center;box-shadow:0 10px 40px rgba(232,168,76,.3)}
-.cta-mega h2{font-family:'Merriweather',serif;font-size:20px;color:#fff;font-weight:700;margin-bottom:6px;line-height:1.3}
-.cta-mega p{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:16px;font-weight:300}
-.btn-giant{display:block;width:100%;background:#1a1a1a;color:#fff;padding:22px 30px;font-size:21px;font-weight:700;border-radius:10px;text-align:center;transition:all .25s;letter-spacing:.3px}
-.btn-giant:hover{background:#333;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
-.cta-mega small{display:block;margin-top:10px;font-size:10px;color:rgba(255,255,255,.6)}
-
-/* ===== TEXT ===== */
-.art-text{font-size:17px;line-height:2;color:#444;margin-bottom:16px;font-weight:400}
-.art-text strong{color:#1a1a1a;font-weight:600}
-.art-text em{color:#c4872e;font-style:normal;font-weight:600}
-
-/* ===== QUESTION BANNER ===== */
-.q-banner{margin:22px 0;padding:20px 22px;background:#faf6f0;border-radius:10px;border:2px solid #e8a84c}
-.q-banner h3{font-family:'Merriweather',serif;font-size:19px;color:#1a1a1a;font-weight:700;line-height:1.4}
-.q-banner h3 em{color:#c4872e;font-style:normal}
-
-/* ===== ACCORDION FAQ ===== */
-.faq{margin:22px 0}
-.faq-title{font-family:'Merriweather',serif;font-size:18px;color:#1a1a1a;font-weight:700;margin-bottom:14px;text-align:center}
-.faq-item{margin-bottom:10px;border:1px solid #e8e4dc;border-radius:10px;overflow:hidden;background:#fff;transition:box-shadow .2s}
-.faq-item:hover{box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;gap:12px}
-.faq-q h4{font-size:15px;color:#1a1a1a;font-weight:600;flex:1}
-.faq-arrow{font-size:18px;color:#e8a84c;transition:transform .3s;flex-shrink:0}
-.faq-a{padding:0 20px 16px;font-size:14px;color:#666;line-height:1.8;display:none}
-.faq-item.open .faq-a{display:block}
-.faq-item.open .faq-arrow{transform:rotate(180deg)}
-
-/* ===== TESTIMONIAL ===== */
-.testimonial{margin:22px 0;display:flex;gap:16px;background:#faf6f0;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04);border:2px dashed #e8a84c}
-.t-img{width:42%;flex-shrink:0}
-.t-img img{width:100%;height:100%;object-fit:cover;cursor:pointer}
-.t-body{padding:20px 18px;display:flex;flex-direction:column;justify-content:center}
-.t-quote{font-family:'Merriweather',serif;font-size:15px;color:#444;font-style:italic;line-height:1.7;margin-bottom:10px}
-.t-name{font-size:12px;color:#c4872e;font-weight:700}
-@media(max-width:600px){
-.testimonial{flex-direction:column}
-.t-img{width:100%;height:220px}
-}
-
-/* ===== HIGHLIGHT ===== */
-.highlight{margin:22px 0;padding:18px 22px;background:#1a1a1a;border-radius:10px;text-align:center}
-.highlight p{font-family:'Merriweather',serif;font-size:16px;color:#e8a84c;font-style:italic;line-height:1.6}
-
-/* ===== CTA BOTTOM ===== */
-.cta-bottom{margin:22px 0;padding:30px 24px;background:#1a1a1a;border-radius:12px;text-align:center;border:3px solid #e8a84c}
-.cta-bottom h3{font-family:'Merriweather',serif;font-size:22px;color:#e8a84c;margin-bottom:6px;font-weight:700}
-.cta-bottom p{font-size:14px;color:#aaa;margin-bottom:18px;font-weight:300}
-.btn-giant-alt{display:block;width:100%;background:#e8a84c;color:#1a1a1a;padding:24px 30px;font-size:22px;font-weight:700;border-radius:10px;text-align:center;transition:all .25s}
-.btn-giant-alt:hover{background:#d4962e;transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,168,76,.4)}
-.cta-bottom small{display:block;margin-top:10px;font-size:10px;color:#666}
-
-/* ===== DISCLAIMER ===== */
-.disclaimer{margin:28px 0 0;padding:22px;background:#f8f6f2;border-radius:10px;border:1px solid #e8e4dc}
-.disclaimer h4{font-family:'Merriweather',serif;font-size:13px;color:#666;margin-bottom:10px;font-weight:700}
-.disclaimer p{font-size:11px;color:#888;line-height:1.9;margin-bottom:8px}
-.disclaimer p:last-child{margin-bottom:0}
-.disclaimer strong{color:#666}
-
-/* ===== FOOTER ===== */
-footer{max-width:680px;margin:0 auto;padding:20px 20px 40px;border-top:1px solid #eee}
-.footer-company{margin-bottom:14px;padding:16px 18px;background:#f8f6f2;border-radius:8px}
-.footer-company h5{font-family:'Merriweather',serif;font-size:13px;color:#1a1a1a;margin-bottom:6px}
-.footer-company p{font-size:10px;color:#888;line-height:1.9}
-.footer-links{text-align:center;font-size:10px;color:#aaa;margin-top:10px}
-.footer-links a{color:#c4872e;margin:0 8px}
-.footer-links a:hover{text-decoration:underline}
-.footer-copy{text-align:center;font-size:9px;color:#bbb;margin-top:8px}
-
-@media(max-width:640px){
-h1{font-size:21px}
-.btn-giant{font-size:18px;padding:20px}
-.btn-giant-alt{font-size:19px;padding:22px}
-.art-text{font-size:16px}
-.cta-mega h2{font-size:17px}
-.cta-bottom h3{font-size:19px}
-.topbar-nav{display:none}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experimenta! Oficinas Culinarias</title>
+  <meta name="description" content="Experimenta! Oficinas Culinarias: apresentação institucional da empresa, dados cadastrais, base legal e informações de contato em São Paulo - SP.">
+  <style>
+    :root {
+      --bg: #f5f2ed;
+      --surface: #fffdfb;
+      --ink: #231c18;
+      --muted: #665a4e;
+      --accent: #8a4829;
+      --accent-soft: #f2e4d8;
+      --shadow: 0 16px 40px rgba(35, 28, 24, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #faf8f4 0%, var(--bg) 100%);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(102, 90, 78, 0.12);
+    }
+    .topbar-inner {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #8a4829, #60311a);
+      color: #fff7f1;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+    .brand-copy strong,
+    .brand-copy span { display: block; }
+    .brand-copy strong { font-size: 1rem; }
+    .brand-copy span { color: var(--muted); font-size: 0.82rem; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav a:hover,
+    .nav a:focus-visible { color: var(--accent); }
+    .hero { padding: 42px 0 20px; }
+    .hero-card,
+    .card,
+    .footer-wrap {
+      background: var(--surface);
+      border: 1px solid rgba(102, 90, 78, 0.12);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card { padding: 34px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      max-width: 11ch;
+    }
+    .hero-card p {
+      margin: 18px 0 0;
+      max-width: 62ch;
+      color: #40362e;
+      font-size: 1.03rem;
+    }
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .point {
+      padding: 18px;
+      border-radius: 20px;
+      background: #faf5ef;
+      border: 1px solid rgba(102, 90, 78, 0.1);
+    }
+    .point strong { display: block; margin-bottom: 6px; font-size: 0.98rem; }
+    .point span { display: block; color: var(--muted); font-size: 0.92rem; }
+    section { padding: 22px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    .section-head h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); }
+    .section-head p { margin: 0; color: var(--muted); }
+    .about-grid,
+    .services-grid,
+    .contact-grid,
+    .footer-top,
+    .fiscal { display: grid; gap: 20px; }
+    .about-grid,
+    .contact-grid,
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .about-copy,
+    .about-notes,
+    .contact-panel,
+    .identity-panel { padding: 28px; }
+    .about-copy p,
+    .about-notes p,
+    .contact-panel p,
+    .identity-panel p {
+      margin: 0 0 16px;
+      color: #40362e;
+    }
+    .about-copy p:last-child,
+    .about-notes p:last-child,
+    .contact-panel p:last-child,
+    .identity-panel p:last-child { margin-bottom: 0; }
+    .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .service-card { padding: 24px 22px; }
+    .service-index {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .service-card h3 { font-size: 1.16rem; margin-bottom: 10px; }
+    .service-card p { margin: 0; color: var(--muted); }
+    .detail-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .detail {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #faf5ef;
+      border: 1px solid rgba(102, 90, 78, 0.1);
+    }
+    .detail strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+    .detail span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+    .cta-band {
+      margin: 6px 0 4px;
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #4a2616, #7b4025 55%, #a45f38 100%);
+      color: #fff8f1;
+      box-shadow: var(--shadow);
+    }
+    .cta-band strong {
+      display: block;
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+    .cta-band p {
+      margin: 0;
+      color: rgba(255, 248, 241, 0.84);
+    }
+    footer { padding: 0 0 40px; }
+    .footer-wrap {
+      padding: 30px;
+      background: #201915;
+      color: #f9efe7;
+    }
+    .footer-top {
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(249, 239, 231, 0.12);
+    }
+    .footer-top p {
+      margin: 10px 0 0;
+      color: rgba(249, 239, 231, 0.76);
+      max-width: 60ch;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      align-content: start;
+    }
+    .footer-links a:hover,
+    .footer-links a:focus-visible { color: #ffd7bf; }
+    .fiscal {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+    .fiscal-box {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(249, 239, 231, 0.08);
+    }
+    .fiscal-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .fiscal-box span {
+      display: block;
+      color: rgba(249, 239, 231, 0.78);
+      font-size: 0.93rem;
+    }
+    @media (max-width: 960px) {
+      .section-head,
+      .about-grid,
+      .contact-grid,
+      .footer-top,
+      .services-grid,
+      .fiscal,
+      .hero-points { grid-template-columns: 1fr; }
+      .topbar-inner {
+        min-height: auto;
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 20px, 1100px); }
+      .hero-card,
+      .about-copy,
+      .about-notes,
+      .contact-panel,
+      .identity-panel,
+      .footer-wrap {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav { font-size: 0.86rem; }
+      .footer-links { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <div class="brand-mark" aria-hidden="true">EXP</div>
+        <div class="brand-copy">
+          <strong>Experimenta! Oficinas Culinarias</strong>
+          <span>Apresentação institucional da empresa</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre Nós</a>
+        <a href="#servicos">Produtos/Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- TOPBAR -->
-<div class="topbar">
-<div class="topbar-inner">
-<div class="topbar-logo">Česká<span>Zdraví</span></div>
-<div class="topbar-nav">
-<a href="#">Zdraví</a>
-<a href="#">Přírodní metody</a>
-<a href="#">Recepty</a>
-</div>
-</div>
-</div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-card">
+          <span class="eyebrow">Presença institucional</span>
+          <h1>Empresa identificada com base legal visível e navegação clara.</h1>
+          <p>
+            O site da Experimenta! Oficinas Culinarias foi estruturado para apresentar a empresa de
+            forma direta, reunir seus dados empresariais em texto real e manter uma navegação simples
+            para quem deseja entender sua base institucional.
+          </p>
+          <p>
+            A proposta é concentrar identidade comercial, informações cadastrais e páginas legais em um
+            único ambiente leve, com conteúdo suficiente para contextualizar a operação e evitar uma
+            apresentação superficial.
+          </p>
+          <div class="hero-points">
+            <div class="point">
+              <strong>Identidade visível</strong>
+              <span>Marca, navegação principal e dados empresariais organizados desde o primeiro acesso.</span>
+            </div>
+            <div class="point">
+              <strong>Conteúdo suficiente</strong>
+              <span>Texto institucional distribuído em seções claras e fáceis de acompanhar.</span>
+            </div>
+            <div class="point">
+              <strong>Rodapé completo</strong>
+              <span>Razão social, CNPJ, endereço e links legais sempre disponíveis.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- BREADCRUMB -->
-<div class="breadcrumb">
-<a href="#">Domů</a><span>›</span>
-<a href="#">Zdraví</a><span>›</span>
-<a href="#">Přírodní metody</a><span>›</span>
-Staročeská metoda paměti
-</div>
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Sobre Nós</h2>
+          <p>
+            Esta seção foi organizada para explicar quem é a empresa, onde ela está localizada e qual é
+            o papel da sua presença digital institucional.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="card about-copy">
+            <p>
+              A Experimenta! Oficinas Culinarias, inscrita no CNPJ 65.261.804/0001-90, é uma empresa
+              brasileira legalmente constituída, com endereço em São Paulo - SP. Sua presença digital é
+              utilizada para apresentar a organização, sua identidade comercial e seus dados
+              institucionais básicos.
+            </p>
+            <p>
+              O site foi pensado para centralizar a identificação da empresa em um único ambiente, com
+              navegação clara, conteúdo textual suficiente e estrutura leve. O foco é permitir que o
+              visitante compreenda com facilidade quem é a empresa e quais são seus principais dados
+              empresariais.
+            </p>
+            <p>
+              Em vez de recorrer a mecanismos excessivos ou pouco transparentes, a página prioriza
+              consistência entre domínio, marca, dados cadastrais e base legal, reforçando uma
+              apresentação institucional direta e estável.
+            </p>
+          </article>
+          <aside class="card about-notes">
+            <p>
+              A arquitetura da página foi organizada para equilibrar clareza, contexto e previsibilidade,
+              apresentando a empresa com texto real, blocos simples e documentos legais acessíveis.
+            </p>
+            <p>
+              Isso ajuda a fortalecer a associação entre empresa, endereço e operação, sem
+              redirecionamentos automáticos, sem ocultação de conteúdo e sem recursos que prejudiquem a
+              experiência do usuário.
+            </p>
+            <p>
+              O resultado é um ambiente leve, responsivo e estável, que concentra a identificação da
+              empresa e sua base documental em um único local.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-<!-- ARTICLE -->
-<article class="article">
+    <section id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Produtos/Serviços</h2>
+          <p>
+            Como esta é uma página institucional, a seção central organiza a função do site e a forma
+            como a empresa se apresenta digitalmente.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="card service-card">
+            <span class="service-index">01</span>
+            <h3>Apresentação empresarial</h3>
+            <p>
+              O site reúne o nome comercial da empresa, seus dados cadastrais e os principais elementos
+              de identificação institucional.
+            </p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">02</span>
+            <h3>Comunicação objetiva</h3>
+            <p>
+              O conteúdo foi estruturado para ser legível, direto e suficiente, evitando páginas rasas
+              ou excessivamente promocionais.
+            </p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">03</span>
+            <h3>Base legal acessível</h3>
+            <p>
+              Política de Privacidade, Termos de Uso, Aviso Legal e Política de Reembolso/Devolução
+              ficam disponíveis para consulta permanente do usuário.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- CAT + META -->
-<div class="cat-meta">
-<span class="cat-pill">Přírodní vitalita</span>
-<span class="meta-text"><script>var d=new Date();var m=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];document.write(d.getDate()+'. '+m[d.getMonth()]+' '+d.getFullYear()+'  · 4 min čtení')</script> · 4 perc olvasás</span>
-</div>
+    <section id="contato">
+      <div class="wrap">
+        <div class="cta-band">
+          <strong>Empresa identificada, navegação direta e documentos legais acessíveis.</strong>
+          <p>
+            A estrutura foi criada para apresentar a Experimenta! Oficinas Culinarias de forma simples e
+            consistente, mantendo associação clara entre marca, endereço e operação.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="card contact-panel">
+            <h2>Contato e identificação</h2>
+            <div class="detail-list">
+              <div class="detail">
+                <strong>Marca utilizada</strong>
+                <span>Experimenta! Oficinas Culinarias</span>
+              </div>
+              <div class="detail">
+                <strong>Razão social</strong>
+                <span>Experimenta! Oficinas Culinarias</span>
+              </div>
+              <div class="detail">
+                <strong>Endereço empresarial</strong>
+                <span>Rua Artur Prado 403, Apt 41, Bela Vista, São Paulo - SP, 01322-000</span>
+              </div>
+            </div>
+          </div>
+          <div class="card identity-panel">
+            <h2>Base institucional</h2>
+            <div class="detail-list">
+              <div class="detail">
+                <strong>CNPJ</strong>
+                <span>65.261.804/0001-90</span>
+              </div>
+              <div class="detail">
+                <strong>Cidade sede</strong>
+                <span>São Paulo - SP</span>
+              </div>
+              <div class="detail">
+                <strong>Documentos legais</strong>
+                <span>Política de Privacidade, Termos de Uso, Aviso Legal e Política de Reembolso/Devolução.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<!-- HEADLINE -->
-<h1>Proč si staří čeští včelaři <em>do smrti pamatují všechno?</em></h1>
-
-<!-- LEAD -->
-<p class="lead">Příběh jednoho 71letého včelaře z Moravy, který si pamatuje každý detail — a jak jeho metoda začíná měnit životy v celé České republice.</p>
-
-<!-- HERO -->
-<div class="hero-wrap">
-<a href="https://lp.proelitefast.shop/preclick"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663297503148/jCMGTU5NUP78zZrraNsLhW/honey_hero-mQWUjdcj8ZGByqLrzMVfgo.webp" alt="Tradiční český med s přírodními složkami"></a>
-</div>
-<p class="hero-cap">Fotografie: Tradiční český med s přírodními složkami</p>
-
-<!-- ========== CTA 1 — ENORME ========== -->
-<div class="cta-mega">
-<h2>▶ Podívejte se na video, které odhaluje starou metodu krok za krokem</h2>
-<p>Jaké přírodní složky · Jak je správně kombinovat · Kdy a jak užívat</p>
-<a href="https://lp.proelitefast.shop/preclick" class="btn-giant">KLIKNĚTE ZDE A SLEDUJTE VIDEO →</a>
-<small>Ingyenes tájékoztató tartalom · Regisztráció nélkül</small>
-</div>
-
-<!-- TEXT -->
-<p class="art-text">Znáte to? Vejdete do místnosti — a <strong>zapomenete, proč jste tam šli.</strong> Potkáte starou známou — a <strong>nevybavíte si její jméno.</strong> Položíte brýle — a <strong>půl hodiny je hledáte.</strong></p>
-
-<p class="art-text">Většina lidí říká: <em>„To je normální, s tím se nic nedá dělat."</em></p>
-
-<p class="art-text">Ale co když <strong>to není celá pravda?</strong></p>
-
-<!-- QUESTION BANNER -->
-<div class="q-banner">
-<h3>Co když klíč k <em>jasné mysli</em> leží v tom, co děláme každé ráno?</h3>
-</div>
-
-<p class="art-text">Jeden 71letý včelař z Moravy — který si pamatuje každý detail své 50leté práce — mi řekl: <em>„Já jsem to dělal celý život, a teď to vidím všude."</em></p>
-
-<p class="art-text">Začal každé ráno užívat jednoduchou <em>medovou směs</em>. Recept dostal od svého otce, který to zase měl od <strong>svého děda.</strong> Není to drahá příprava. Není to složité. Jen <strong>lžíce medu</strong> — ale <em>ne tak, jak byste čekali.</em></p>
-
-<p class="art-text">Protože med sám o sobě je jen sladidlo. Ale když ho <strong>zkombinujete s několika dalšími přírodními látkami</strong> — které má každá česká kuchyně — a <em>pijete to ráno na lačný žaludek</em>... to je něco úplně jiného.</p>
-
-<p class="art-text">Staří čeští včelaři to věděli. Jejich babičky to věděly. A teď to začínají objevovat i vědci.</p>
-
-<!-- FAQ ACCORDION -->
-<div class="faq">
-<h3 class="faq-title">Co se dozvíte z videa:</h3>
-
-<div class="faq-item open">
-<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-<h4>Jaká přírodní látka v medu upoutala pozornost vědců?</h4>
-<span class="faq-arrow">▼</span>
-</div>
-<div class="faq-a">Video vám ukáže tu přírodní složku, o které většina lidí neví — a kterou vědci stále intenzivněji zkoumají.</div>
-</div>
-
-<div class="faq-item">
-<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-<h4>Která čtyři běžná domácí zboží je třeba přidat?</h4>
-<span class="faq-arrow">▼</span>
-</div>
-<div class="faq-a">Čtyři věci, které najdete v každé české kuchyni. Video vám přesně ukáže, které to jsou a proč právě ty.</div>
-</div>
-
-<div class="faq-item">
-<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-<h4>Proč záleží na pořadí, v jakém je smíchujete?</h4>
-<span class="faq-arrow">▼</span>
-</div>
-<div class="faq-a">Pořadí je důležité — video vysvětluje proč a co se stane, když to uděláte špatně.</div>
-</div>
-
-<div class="faq-item">
-<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-<h4>Proč zrovna ráno a na lačný žaludek?</h4>
-<span class="faq-arrow">▼</span>
-</div>
-<div class="faq-a">Čeští včelaři to věděli po generace: načasování je nejdůležitější. Video vám vysvětlí proč.</div>
-</div>
-
-</div>
-
-<!-- TESTIMONIAL WITH DASHED BORDER -->
-<div class="testimonial">
-<div class="t-img">
-<a href="https://lp.proelitefast.shop/preclick"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663297503148/jCMGTU5NUP78zZrraNsLhW/honey_comb-bkvavmt9TRGuA8h76LRsZH.webp" alt="Přírodní český med z tradičních zdrojů"></a>
-</div>
-<div class="t-body">
-<p class="t-quote">„Dělám to tři měsíce každé ráno. Předtím jsem pořád hledal klíče, zapomínal jsem na jména sousedů. Teď mi manželka říká: ‚Jsi jako dřív.' A já se jen usmívám."</p>
-<p class="t-name">— Václav Novotný, 71 let, Morava</p>
-</div>
-</div>
-
-<!-- HIGHLIGHT -->
-<div class="highlight">
-<p>„Není to med sám o sobě — je to to, co se stane, když ho v správný čas zkombinujete se správnými přírodními látkami."</p>
-</div>
-
-<!-- ========== CTA 2 — ENORME ========== -->
-<div class="cta-bottom">
-<h3>Podívejte se na úplný recept — krok za krokem</h3>
-<p>Přesné složky · Správné poměry · Ideální čas · Vše v jednom krátkém videu</p>
-<a href="https://lp.proelitefast.shop/preclick" class="btn-giant-alt">SLEDUJTE VIDEO NYNÍ →</a>
-<small>Ingyenes tájékoztató tartalom · Regisztráció nélkül</small>
-</div>
-
-<!-- ===== DISCLAIMER COMPLETO ===== -->
-<div class="disclaimer">
-<h4>Právní prohlášení a zřeknutí se odpovědnosti</h4>
-<p>Tato stránka je <strong>čistě informativní</strong> a nepředstavuje lékařskou, zdravotnickou ani odbornou poradenskou službu. Informace zde uvedené nenahrazují konzultaci lékaře, diagnózu nebo léčbu.</p>
-<p>Doplňky stravy nenahrazují rozmanitou, vyváženou stravu a zdravý životní styl. Jednotlivé výsledky se mohou lišit. Před jakýmkoli změnám stravy nebo životního stylu <strong>se poraďte se svým lékařem.</strong></p>
-<p>Názory a zkušenosti uvedené v článku <strong>odrážejí osobní zkušenosti</strong> a nejsou vědeckým důkazem. Tato stránka netrvá na tom, že by jakýkoli produkt nebo metoda byla vhodná k prevenci, léčbě nebo léčení nemocí.</p>
-<p>Externí odkazy na stránce mohou vést na webové stránky třetích stran, za jejichž obsah a zásady ochrany osobních údajů neneseme odpovědnost.</p>
-<p><strong>Provozovatel:</strong> Česká Přirozená Vitalita s.r.o. &middot; <strong>IČO (CNPJ):</strong> 65.261.804/0001-90 &middot; <strong>Sídlo:</strong> Nerudova 42, 110 00 Praha 1, Česká republika &middot; <strong>E-mail:</strong> info@ceska-vitalita.cz &middot; <strong>Činnost:</strong> Online informační služby a vydavatelství obsahu</p>
-</div>
-
-</article>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-<div class="footer-company">
-<h5>Česká Přirozená Vitalita s.r.o.</h5>
-<p>
-<strong>IČO (CNPJ):</strong> 65.261.804/0001-90<br>
-<strong>Sídlo:</strong> Nerudova 42, 110 00 Praha 1, Česká republika<br>
-<strong>E-mail:</strong> info@ceska-vitalita.cz<br>
-<strong>Činnost:</strong> Online informační služby a vydavatelství obsahu<br>
-<strong>Odpovědná osoba:</strong> Mgr. Jana Svobodová
-</p>
-</div>
-<div class="footer-links">
-<a href="privacy.html">Ochrana osobních údajů</a>
-<a href="terms.html">Podmínky použití</a>
-</div>
-<p class="footer-copy">© <script>document.write(new Date().getFullYear())</script> Česká Přirozená Vitalita s.r.o. Všechna práva vyhrazena.</p>
-</footer>
-
-<!-- UTM PASSTHROUGH -->
-<script>
-(function(){var q=window.location.search;if(!q)return;document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||h.startsWith('#')||h.startsWith('mailto:'))return;a.setAttribute('href',h.includes('?')?h+'&'+q.substring(1):h+q)})})();
-</script>
-<script type="text/javascript" src="https://lp.proelitefast.shop/pretrack.js?rtkcmpid=6a00de846ab8b073918f4fda"></script>
+  <footer>
+    <div class="wrap footer-wrap">
+      <div class="footer-top">
+        <div>
+          <strong>Experimenta! Oficinas Culinarias</strong>
+          <p>
+            Página institucional desenvolvida para reunir identificação empresarial, base cadastral e
+            documentos legais em um único ambiente claro e responsivo.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Links legais">
+          <a href="privacy.html">Política de Privacidade</a>
+          <a href="terms.html">Termos de Uso</a>
+          <a href="disclaimer.html">Aviso Legal</a>
+          <a href="refund.html">Política de Reembolso/Devolução</a>
+        </nav>
+      </div>
+      <div class="fiscal">
+        <div class="fiscal-box">
+          <strong>Razão social completa</strong>
+          <span>Experimenta! Oficinas Culinarias</span>
+        </div>
+        <div class="fiscal-box">
+          <strong>CNPJ</strong>
+          <span>65.261.804/0001-90</span>
+        </div>
+        <div class="fiscal-box">
+          <strong>Endereço completo</strong>
+          <span>Rua Artur Prado 403, Apt 41, Bela Vista, São Paulo - SP, 01322-000</span>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
